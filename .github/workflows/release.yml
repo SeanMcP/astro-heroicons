@@ -1,0 +1,50 @@
+name: Release
+
+on:
+  push:
+    branches: [master]
+
+permissions:
+  contents: write # create the tag and GitHub release
+  id-token: write # npm trusted publishing
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          registry-url: https://registry.npmjs.org
+
+      - name: Check for an existing release
+        id: version
+        run: |
+          VERSION=$(node -p "require('./package.json').version")
+          echo "version=$VERSION" >> "$GITHUB_OUTPUT"
+          if git ls-remote --exit-code --tags origin "v$VERSION" >/dev/null; then
+            echo "v$VERSION is already released"
+            echo "released=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - if: steps.version.outputs.released != 'true'
+        run: npm ci
+
+      - if: steps.version.outputs.released != 'true'
+        run: npm run build
+
+      - if: steps.version.outputs.released != 'true'
+        run: npm test
+
+      # Waits for approval with 2FA on npmjs.com before it goes live.
+      # --tag latest is required for versions like 2.1.5-1, which npm treats as prereleases.
+      - if: steps.version.outputs.released != 'true'
+        run: npm stage publish --tag latest
+
+      - if: steps.version.outputs.released != 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ steps.version.outputs.version }}
+        run: gh release create "v$VERSION" --title "v$VERSION - $(date -u +%F)" --generate-notes
