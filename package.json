@@ -19,7 +19,10 @@
     "icons"
   ],
   "author": "Sean McPherson <sean@seanmcp.com> (https://github.com/seanmcp)",
-  "repository": "https://github.com/seanmcp/astro-heroicons",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/SeanMcP/astro-heroicons.git"
+  },
   "homepage": "https://github.com/seanmcp/astro-heroicons#readme",
   "license": "MIT",
   "devDependencies": {
