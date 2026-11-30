@@ -19,6 +19,8 @@ jobs:
           node-version: 24
           registry-url: https://registry.npmjs.org
 
+      # The tag is created before the npm release is approved.
+      # If you reject a staged version, delete its GitHub release and tag, or it will never be released.
       - name: Check for an existing release
         id: version
         run: |
@@ -30,13 +32,7 @@ jobs:
           fi
 
       - if: steps.version.outputs.released != 'true'
-        run: npm ci
-
-      - if: steps.version.outputs.released != 'true'
-        run: npm run build
-
-      - if: steps.version.outputs.released != 'true'
-        run: npm test
+        run: npm ci && npm run build && npm test
 
       # Waits for approval with 2FA on npmjs.com before it goes live.
       # --tag latest is required for versions like 2.1.5-1, which npm treats as prereleases.
