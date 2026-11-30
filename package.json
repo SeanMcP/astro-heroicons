@@ -1,6 +1,6 @@
 {
   "name": "astro-heroicons",
-  "version": "2.1.5-1",
+  "version": "2.2.0",
   "description": "Heroicons as Astro components",
   "files": [
     "micro",
@@ -25,7 +25,7 @@
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
     "astro": "^7.4.13",
-    "heroicons": "^2.1.5",
+    "heroicons": "^2.2.0",
     "pascalcase": "^2.0.0",
     "typescript": "^5.3.3"
   }
