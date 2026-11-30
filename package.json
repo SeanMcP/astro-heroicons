@@ -23,8 +23,8 @@
   "homepage": "https://github.com/seanmcp/astro-heroicons#readme",
   "license": "MIT",
   "devDependencies": {
-    "@astrojs/check": "^0.8.2",
-    "astro": "^4.12.2",
+    "@astrojs/check": "^0.9.12",
+    "astro": "^7.4.13",
     "heroicons": "^2.1.5",
     "pascalcase": "^2.0.0",
     "typescript": "^5.3.3"

@@ -6,3 +6,4 @@ outline/
 solid/
 
 *.tgz
+.astro/
