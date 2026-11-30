@@ -7,6 +7,8 @@ and this project is pegged to the [Heroicons release versions](https://github.co
 
 ## [Unreleased]
 
+- Updated dev dependencies to `astro@7.4.13` and `@astrojs/check@0.9.12`
+
 ## [2.1.5-1] - 2024-07-22
 
 - Added "micro" icons
