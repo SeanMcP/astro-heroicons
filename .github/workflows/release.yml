@@ -19,14 +19,16 @@ jobs:
           node-version: 24
           registry-url: https://registry.npmjs.org
 
-      # The tag is created before the npm release is approved.
-      # If you reject a staged version, delete its GitHub release and tag, or it will never be released.
+      # Draft releases count, so a staged version waiting for approval is not staged again.
+      # If you reject a staged version, delete its draft release, or it will never be released.
       - name: Check for an existing release
         id: version
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           VERSION=$(node -p "require('./package.json').version")
           echo "version=$VERSION" >> "$GITHUB_OUTPUT"
-          if git ls-remote --exit-code --tags origin "v$VERSION" >/dev/null; then
+          if gh release list --json tagName --jq '.[].tagName' | grep -qx "v$VERSION"; then
             echo "v$VERSION is already released"
             echo "released=true" >> "$GITHUB_OUTPUT"
           fi
@@ -39,8 +41,9 @@ jobs:
       - if: steps.version.outputs.released != 'true'
         run: npm stage publish --tag latest
 
+      # Publish this draft on GitHub after approving the version on npm.
       - if: steps.version.outputs.released != 'true'
         env:
           GH_TOKEN: ${{ github.token }}
           VERSION: ${{ steps.version.outputs.version }}
-        run: gh release create "v$VERSION" --title "v$VERSION - $(date -u +%F)" --generate-notes
+        run: gh release create "v$VERSION" --draft --target "$GITHUB_SHA" --title "v$VERSION - $(date -u +%F)" --generate-notes
